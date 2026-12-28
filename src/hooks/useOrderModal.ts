@@ -6,13 +6,20 @@ export type DispatchChannel = 'whatsapp' | 'telegram';
 type OrderModalStore = {
   product: Product | null;
   channel: DispatchChannel;
-  openOrderModal: (product: Product, channel?: DispatchChannel) => void;
+  initialVariationId?: string;
+  openOrderModal: (
+    product: Product,
+    channel?: DispatchChannel,
+    initialVariationId?: string
+  ) => void;
   closeOrderModal: () => void;
 };
 
 export const useOrderModal = create<OrderModalStore>((set) => ({
   product: null,
   channel: 'whatsapp',
-  openOrderModal: (product, channel = 'whatsapp') => set({ product, channel }),
-  closeOrderModal: () => set({ product: null }),
+  initialVariationId: undefined,
+  openOrderModal: (product, channel = 'whatsapp', initialVariationId) =>
+    set({ product, channel, initialVariationId }),
+  closeOrderModal: () => set({ product: null, initialVariationId: undefined }),
 }));

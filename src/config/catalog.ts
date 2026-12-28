@@ -147,7 +147,7 @@ export const products: Product[] = [
     contactOnly: false,
     available: true,
     featured: true,
-    badge: 'Fast Dispatch',
+    badge: 'Hot',
     variations: [
       { id: 'fresh-gv', name: 'Standard Voice Setup', price: 14.99, description: 'Core forwarding, voicemail & SMS notification setup.' },
       { id: 'hardened-gv', name: '2FA Hardened Voice Tier', price: 22.99, description: 'Enhanced security lock, passkey & multi-device sync.' },
@@ -1106,7 +1106,7 @@ export const products: Product[] = [
     contactOnly: false,
     available: true,
     featured: true,
-    badge: 'Confirmed Pricing',
+    badge: 'Best Value',
     variations: [
       { id: 'starter-funnel', name: 'Starter Review Funnel', price: 75, description: 'Single-channel post-delivery review link, email script & timing.' },
       { id: 'multi-channel-kit', name: 'Multi-Channel Reputation Kit', price: 149, description: 'Google + Trustpilot templates, QR card & response playbook.' },

@@ -18,6 +18,7 @@ const quickQuantities = [1, 3, 5, 10];
 export function OrderDispatchModal() {
   const product = useOrderModal((s) => s.product);
   const preferredChannel = useOrderModal((s) => s.channel);
+  const initialVariationId = useOrderModal((s) => s.initialVariationId);
   const closeOrderModal = useOrderModal((s) => s.closeOrderModal);
 
   const addItem = useCart((s) => s.addItem);
@@ -29,11 +30,15 @@ export function OrderDispatchModal() {
 
   useEffect(() => {
     if (product) {
-      setSelectedVariationId(product.variations[0]?.id ?? '');
+      const matched =
+        initialVariationId && product.variations.some((v) => v.id === initialVariationId)
+          ? initialVariationId
+          : product.variations[0]?.id ?? '';
+      setSelectedVariationId(matched);
       setQuantity(1);
       setNotes('');
     }
-  }, [product]);
+  }, [product, initialVariationId]);
 
   useEffect(() => {
     if (!product) return;
