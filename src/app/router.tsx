@@ -1,8 +1,9 @@
 import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
+import { RouteErrorBoundary } from '@/components/ui/RouteErrorBoundary';
+import HomePage from '@/pages/HomePage';
 import { RootLayout } from './RootLayout';
 
-const HomePage = lazy(() => import('@/pages/HomePage'));
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'));
 const ProductPage = lazy(() => import('@/pages/ProductPage'));
 const CategoriesPage = lazy(() => import('@/pages/CategoriesPage'));
@@ -22,6 +23,7 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <RootLayout />,
+    errorElement: <RouteErrorBoundary />,
     children: [
       { index: true, element: <HomePage /> },
       { path: 'catalog', element: <CatalogPage /> },
