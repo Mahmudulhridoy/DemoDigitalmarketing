@@ -6,5 +6,5 @@ export const seoDefaults = {
   defaultTitle: `${siteConfig.fullName} — Digital Marketplace & Configuration Services`,
   defaultDescription: siteConfig.description,
   baseUrl: siteConfig.url,
-  ogImage: '/favicon.svg',
+  ogImage: '/og-image.png',
 };

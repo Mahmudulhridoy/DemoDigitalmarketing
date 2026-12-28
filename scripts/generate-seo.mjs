@@ -8,6 +8,7 @@ const siteFile = path.join(root, 'src', 'config', 'site.ts');
 const catalogFile = path.join(root, 'src', 'config', 'catalog.ts');
 const categoriesFile = path.join(root, 'src', 'config', 'categories.ts');
 const servicesFile = path.join(root, 'src', 'config', 'services.ts');
+const faqFile = path.join(root, 'src', 'config', 'faq.ts');
 
 if (!fs.existsSync(distDir)) {
   console.error('dist/ directory not found. Run vite build first.');
@@ -18,11 +19,23 @@ const siteRaw = fs.readFileSync(siteFile, 'utf8');
 const urlMatch = siteRaw.match(/url:\s*'([^']+)'/);
 const nameMatch = siteRaw.match(/fullName:\s*'([^']+)'/);
 const descMatch = siteRaw.match(/description:\s*\n?\s*'([^']+)'/);
+const emailMatch = siteRaw.match(/email:\s*'([^']+)'/);
+const telegramMatch = siteRaw.match(/telegram:\s*'([^']+)'/);
+const whatsappMatch = siteRaw.match(/whatsapp:\s*'([^']+)'/);
 
-const baseUrl = (process.env.SITE_URL || urlMatch?.[1] || 'https://digitalmarketing.studio').replace(/\/$/, '');
+const baseUrl = (
+  process.env.SITE_URL ||
+  urlMatch?.[1] ||
+  'https://demodigitalmarketing.mahmudulhasanridoy3.workers.dev'
+).replace(/\/$/, '');
 const brandName = nameMatch?.[1] || 'Digital Marketing';
 const brandDesc =
-  descMatch?.[1] || 'Digital marketplace for email infrastructure, social setups, developer stacks, and e-commerce storefronts.';
+  descMatch?.[1] ||
+  'Digital marketplace for email infrastructure, social setups, developer stacks, and e-commerce storefronts.';
+const contactEmail = emailMatch?.[1] || '';
+const telegramHandle = telegramMatch?.[1] || '';
+const whatsappNumber = whatsappMatch?.[1] || '';
+const ogImageUrl = `${baseUrl}/og-image.png`;
 
 const isPreview =
   process.env.VITE_PREVIEW === 'true' ||
@@ -66,15 +79,32 @@ function extractCategories() {
   return items;
 }
 
-function extractFieldValues(filePath, field) {
-  const raw = fs.readFileSync(filePath, 'utf8');
-  const regex = new RegExp(`${field}:\\s*'([^']+)'`, 'g');
-  const results = [];
-  let m;
-  while ((m = regex.exec(raw)) !== null) {
-    results.push(m[1]);
+function extractServices() {
+  const raw = fs.readFileSync(servicesFile, 'utf8');
+  const blocks = raw.split(/\n  \{\n/).slice(1);
+  const items = [];
+  for (const b of blocks) {
+    const slug = b.match(/slug:\s*'([^']+)'/)?.[1];
+    const title = b.match(/title:\s*'([^']+)'/)?.[1];
+    const desc = b.match(/summary:\s*'([^']+)'/)?.[1];
+    if (slug && title) {
+      items.push({ slug, title, description: desc || brandDesc });
+    }
   }
-  return Array.from(new Set(results));
+  return items;
+}
+
+function extractFaqs() {
+  if (!fs.existsSync(faqFile)) return [];
+  const raw = fs.readFileSync(faqFile, 'utf8');
+  const blocks = raw.split(/\n  \{\n/).slice(1);
+  const items = [];
+  for (const b of blocks) {
+    const question = b.match(/question:\s*'([^']+)'/)?.[1];
+    const answer = b.match(/answer:\s*\n?\s*'([^']+)'/)?.[1];
+    if (question && answer) items.push({ question, answer });
+  }
+  return items;
 }
 
 function readBlogPosts() {
@@ -105,7 +135,8 @@ function readBlogPosts() {
 
 const products = extractProducts();
 const categories = extractCategories();
-const serviceSlugs = extractFieldValues(servicesFile, 'slug');
+const servicesList = extractServices();
+const faqs = extractFaqs();
 const posts = readBlogPosts();
 
 const staticRoutes = [
@@ -128,7 +159,7 @@ const sitemapUrls = [
   ...staticRoutes.filter((r) => r.path !== '/reviews').map((r) => r.path),
   ...categories.map((c) => `/categories/${c.slug}`),
   ...products.map((p) => `/product/${p.slug}`),
-  ...serviceSlugs.map((s) => `/services/${s}`),
+  ...servicesList.map((s) => `/services/${s.slug}`),
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
@@ -165,10 +196,11 @@ fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
 
 // 3. rss.xml
 const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(brandName)} — Blog</title>
     <link>${escapeXml(baseUrl)}/blog</link>
+    <atom:link href="${escapeXml(baseUrl)}/rss.xml" rel="self" type="application/rss+xml" />
     <description>${escapeXml(brandDesc)}</description>
 ${posts
   .map(
@@ -186,15 +218,32 @@ ${posts
 `;
 fs.writeFileSync(path.join(distDir, 'rss.xml'), rssXml, 'utf8');
 
-// 4. Prerendered static HTML shells for core pages, categories, products & blog posts
+// 4. Prerendered static HTML shells with full OG/Twitter/Canonical/JSON-LD + noscript content
 const templateHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
+const sameAs = [];
+if (telegramHandle) sameAs.push(`https://t.me/${telegramHandle}`);
+if (whatsappNumber) sameAs.push(`https://wa.me/${whatsappNumber}`);
 
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: brandName,
   url: baseUrl,
+  logo: `${baseUrl}/favicon.svg`,
+  image: ogImageUrl,
   description: brandDesc,
+  ...(contactEmail
+    ? {
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'customer support',
+          email: contactEmail,
+          availableLanguage: 'English',
+        },
+      }
+    : {}),
+  ...(sameAs.length ? { sameAs } : {}),
 };
 
 const websiteSchema = {
@@ -209,30 +258,58 @@ const websiteSchema = {
   },
 };
 
-function injectMeta(html, routePath, title, desc, schemas) {
+function injectMeta(html, routePath, title, desc, schemas, opts = {}) {
+  const safeTitle = escapeXml(title);
+  const safeDesc = escapeXml(desc);
+  const fullUrl = escapeXml(baseUrl + routePath);
+  const safeImg = escapeXml(ogImageUrl);
+  const ogType = opts.ogType || 'website';
+
   let out = html
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeXml(title)}</title>`)
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
     .replace(
       /<meta\s+name="description"[\s\S]*?\/>/,
-      `<meta name="description" content="${escapeXml(desc)}" />`
+      `<meta name="description" content="${safeDesc}" />`
     )
     .replace(
       /<meta\s+property="og:title"[\s\S]*?\/>/,
-      `<meta property="og:title" content="${escapeXml(title)}" />`
+      `<meta property="og:title" content="${safeTitle}" />`
     )
     .replace(
       /<meta\s+property="og:description"[\s\S]*?\/>/,
-      `<meta property="og:description" content="${escapeXml(desc)}" />`
+      `<meta property="og:description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<meta\s+property="og:type"[\s\S]*?\/>/,
+      `<meta property="og:type" content="${ogType}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:title"[\s\S]*?\/>/,
+      `<meta name="twitter:title" content="${safeTitle}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:description"[\s\S]*?\/>/,
+      `<meta name="twitter:description" content="${safeDesc}" />`
     );
 
-  const fullUrl = escapeXml(baseUrl + routePath);
-  const canonical = `<link rel="canonical" href="${fullUrl}" />\n    <meta property="og:url" content="${fullUrl}" />`;
-  const robotsMeta = isPreview ? `<meta name="robots" content="noindex, nofollow" />` : '';
-  const ldJson = schemas
-    .map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`)
-    .join('\n    ');
+  const extraHead = [
+    `<link rel="canonical" href="${fullUrl}" />`,
+    `<meta property="og:url" content="${fullUrl}" />`,
+    `<meta property="og:image" content="${safeImg}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${safeTitle}" />`,
+    `<meta name="twitter:image" content="${safeImg}" />`,
+    `<link rel="alternate" type="application/rss+xml" title="${escapeXml(brandName)} Blog RSS" href="${escapeXml(baseUrl)}/rss.xml" />`,
+    isPreview ? `<meta name="robots" content="noindex, nofollow" />` : `<meta name="robots" content="index, follow" />`,
+    ...schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`),
+  ].join('\n    ');
 
-  out = out.replace('</head>', `    ${canonical}\n    ${robotsMeta}\n    ${ldJson}\n  </head>`);
+  out = out.replace('</head>', `    ${extraHead}\n  </head>`);
+
+  const heading = escapeXml(opts.heading || title.split(' | ')[0]);
+  const noscriptHtml = `<noscript><main style="max-width:800px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;color:#29251F"><h1>${heading}</h1><p>${safeDesc}</p><nav><a href="/">Home</a> · <a href="/catalog">Catalog</a> · <a href="/categories">Categories</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/contact">Contact</a></nav></main></noscript>`;
+  out = out.replace('<div id="root"></div>', `<div id="root"></div>\n    ${noscriptHtml}`);
   return out;
 }
 
@@ -241,7 +318,7 @@ fs.writeFileSync(
   injectMeta(templateHtml, '/', staticRoutes[0].title, staticRoutes[0].description, [
     orgSchema,
     websiteSchema,
-  ]),
+  ], { heading: brandName }),
   'utf8'
 );
 
@@ -257,9 +334,21 @@ for (const route of staticRoutes) {
       { '@type': 'ListItem', position: 2, name: route.title.split(' | ')[0], item: baseUrl + route.path },
     ],
   };
+  const extraSchemas = [orgSchema, breadcrumb];
+  if (route.path === '/faq' && faqs.length) {
+    extraSchemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    });
+  }
   fs.writeFileSync(
     path.join(dir, 'index.html'),
-    injectMeta(templateHtml, route.path, route.title, route.description, [orgSchema, breadcrumb]),
+    injectMeta(templateHtml, route.path, route.title, route.description, extraSchemas),
     'utf8'
   );
 }
@@ -287,15 +376,57 @@ for (const cat of categories) {
   );
 }
 
+for (const srv of servicesList) {
+  const routePath = `/services/${srv.slug}`;
+  const dir = path.join(distDir, 'services', srv.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${baseUrl}/services` },
+      { '@type': 'ListItem', position: 3, name: srv.title, item: baseUrl + routePath },
+    ],
+  };
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: srv.title,
+    description: srv.description,
+    provider: { '@type': 'Organization', name: brandName, url: baseUrl },
+    url: baseUrl + routePath,
+  };
+  fs.writeFileSync(
+    path.join(dir, 'index.html'),
+    injectMeta(templateHtml, routePath, `${srv.title} | ${brandName}`, srv.description, [
+      orgSchema,
+      breadcrumb,
+      serviceSchema,
+    ]),
+    'utf8'
+  );
+}
+
 for (const prod of products) {
   const routePath = `/product/${prod.slug}`;
   const dir = path.join(distDir, 'product', prod.slug);
   fs.mkdirSync(dir, { recursive: true });
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
+      { '@type': 'ListItem', position: 2, name: 'Catalog', item: `${baseUrl}/catalog` },
+      { '@type': 'ListItem', position: 3, name: prod.name, item: baseUrl + routePath },
+    ],
+  };
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: prod.name,
     sku: prod.code || prod.slug,
+    image: ogImageUrl,
     description: prod.description,
     brand: { '@type': 'Brand', name: brandName },
     ...(typeof prod.price === 'number'
@@ -312,10 +443,14 @@ for (const prod of products) {
   };
   fs.writeFileSync(
     path.join(dir, 'index.html'),
-    injectMeta(templateHtml, routePath, `${prod.name} | ${brandName}`, prod.description, [
-      orgSchema,
-      productSchema,
-    ]),
+    injectMeta(
+      templateHtml,
+      routePath,
+      `${prod.name} | ${brandName}`,
+      prod.description,
+      [orgSchema, breadcrumb, productSchema],
+      { ogType: 'product', heading: prod.name }
+    ),
     'utf8'
   );
 }
@@ -324,25 +459,40 @@ for (const post of posts) {
   const routePath = `/blog/${post.slug}`;
   const dir = path.join(distDir, 'blog', post.slug);
   fs.mkdirSync(dir, { recursive: true });
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${baseUrl}/blog` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: baseUrl + routePath },
+    ],
+  };
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
+    image: ogImageUrl,
     description: post.description,
     datePublished: post.date,
     author: { '@type': 'Organization', name: brandName },
+    publisher: { '@type': 'Organization', name: brandName, logo: { '@type': 'ImageObject', url: `${baseUrl}/favicon.svg` } },
     mainEntityOfPage: baseUrl + routePath,
   };
   fs.writeFileSync(
     path.join(dir, 'index.html'),
-    injectMeta(templateHtml, routePath, `${post.title} | ${brandName}`, post.description, [
-      orgSchema,
-      articleSchema,
-    ]),
+    injectMeta(
+      templateHtml,
+      routePath,
+      `${post.title} | ${brandName}`,
+      post.description,
+      [orgSchema, breadcrumb, articleSchema],
+      { ogType: 'article', heading: post.title }
+    ),
     'utf8'
   );
 }
 
 console.log(
-  `SEO build complete: ${sitemapUrls.length} sitemap URLs (${products.length} products, ${categories.length} categories, ${posts.length} posts), preview=${isPreview}`
+  `SEO build complete: ${sitemapUrls.length} sitemap URLs (${products.length} products, ${categories.length} categories, ${servicesList.length} services, ${posts.length} posts, ${faqs.length} FAQs), preview=${isPreview}`
 );
