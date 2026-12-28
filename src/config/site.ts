@@ -17,7 +17,7 @@ export const siteConfig = {
     whatsapp: '8801715787895',
     whatsappUsername: '@who_hridoyy',
     telegram: 'WhyRubisco',
-    email: 'contact@digitalmarketing.studio',
+    email: 'mahmudulhasanridoy3@gmail.com',
   },
   social: {
     facebook: '',
