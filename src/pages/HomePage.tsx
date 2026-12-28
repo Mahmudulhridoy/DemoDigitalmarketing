@@ -59,7 +59,10 @@ export default function HomePage() {
         p.variations.some((v) => v.name.toLowerCase().includes(q))
       );
     });
-    return matched.slice(0, 12);
+    const sorted = [...matched].sort(
+      (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+    );
+    return sorted.slice(0, 12);
   }, [catalogTab, catalogQuery]);
 
   const tgDirect = getTelegramUrl(`Hello ${siteConfig.fullName}! I would like to place an order.`);
