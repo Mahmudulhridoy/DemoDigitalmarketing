@@ -1,24 +1,28 @@
-import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { RouteErrorBoundary } from '@/components/ui/RouteErrorBoundary';
+import AboutPage from '@/pages/AboutPage';
+import BlogPage from '@/pages/BlogPage';
+import BlogPostPage from '@/pages/BlogPostPage';
+import CartPage from '@/pages/CartPage';
+import CatalogPage from '@/pages/CatalogPage';
+import CategoriesPage from '@/pages/CategoriesPage';
+import ContactPage from '@/pages/ContactPage';
+import FAQPage from '@/pages/FAQPage';
+import FeedbackPage from '@/pages/FeedbackPage';
 import HomePage from '@/pages/HomePage';
+import LegalPage from '@/pages/LegalPage';
+import NotFoundPage from '@/pages/NotFoundPage';
+import ProductPage from '@/pages/ProductPage';
+import ServiceDetailPage from '@/pages/ServiceDetailPage';
+import ServicesPage from '@/pages/ServicesPage';
 import { RootLayout } from './RootLayout';
 
-const CatalogPage = lazy(() => import('@/pages/CatalogPage'));
-const ProductPage = lazy(() => import('@/pages/ProductPage'));
-const CategoriesPage = lazy(() => import('@/pages/CategoriesPage'));
-const ServicesPage = lazy(() => import('@/pages/ServicesPage'));
-const ServiceDetailPage = lazy(() => import('@/pages/ServiceDetailPage'));
-const CartPage = lazy(() => import('@/pages/CartPage'));
-const BlogPage = lazy(() => import('@/pages/BlogPage'));
-const BlogPostPage = lazy(() => import('@/pages/BlogPostPage'));
-const AboutPage = lazy(() => import('@/pages/AboutPage'));
-const ContactPage = lazy(() => import('@/pages/ContactPage'));
-const FAQPage = lazy(() => import('@/pages/FAQPage'));
-const FeedbackPage = lazy(() => import('@/pages/FeedbackPage'));
-const LegalPage = lazy(() => import('@/pages/LegalPage'));
-const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
-
+/**
+ * All lightweight page routes are bundled together so navigating between Home,
+ * Catalog, Product, Blog, Reviews, FAQ, About, and Contact is instant and can
+ * never fail with "Failed to fetch dynamically imported module" after deploys.
+ * Heavy 3D Three.js code (PendulumScene) remains lazy-loaded inside PendulumHero.
+ */
 export const router = createBrowserRouter([
   {
     path: '/',
