@@ -1,4 +1,4 @@
-import { Check, Zap } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Product } from '@/config/catalog';
@@ -165,10 +165,9 @@ export function ProductCard({ product }: ProductCardProps) {
         <button
           type="button"
           onClick={() => openOrderModal(product, 'whatsapp', selectedVariation.id)}
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#26231F] px-5 py-2.5 text-xs font-extrabold text-[#FAF5ED] shadow-xs transition hover:bg-[#A66B42]"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#26231F] px-6 py-2.5 text-xs font-extrabold text-[#FAF5ED] shadow-xs transition hover:bg-[#A66B42]"
         >
-          <Zap className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-          <span>Buy Now</span>
+          Buy Now
         </button>
       </div>
     </article>
