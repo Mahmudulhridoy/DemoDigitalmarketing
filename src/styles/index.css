@@ -143,10 +143,12 @@
 
 .pd-q {
   color: var(--pd-qink);
+  font-size: calc(clamp(44px, 8.6vw, 146px) * var(--pd-q-shrink, 1));
 }
 
 .pd-a {
   color: var(--pd-paper);
+  font-size: calc(clamp(44px, 8.6vw, 146px) * var(--pd-a-shrink, 1));
 }
 
 /* CSS wall shadow cast by pendant tile */
@@ -424,6 +426,14 @@
 
   .pd-line {
     font-size: calc(clamp(34px, 10.8vw, 66px) * var(--pd-shrink, 1));
+  }
+
+  .pd-q {
+    font-size: calc(clamp(34px, 10.8vw, 66px) * var(--pd-q-shrink, 1));
+  }
+
+  .pd-a {
+    font-size: calc(clamp(34px, 10.8vw, 66px) * var(--pd-a-shrink, 1));
   }
 
   .pd-tagline {

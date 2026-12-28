@@ -62,35 +62,58 @@ export function PendulumHero() {
 
   const activeQuestion = questions[questionIndex % questions.length] ?? feature.questions[0];
 
-  // Auto-fit headline size so BOTH Question and Answer stay compact enough for 100% full-reveal sweep
+  // Keep Answer ("WE GOT YOU.") at a rock-solid consistent size across every swing cycle
   useEffect(() => {
     const el = heroRef.current;
     if (!el) return;
-    const measure = () => {
+    const measureAnswer = () => {
       const aSpan = answerTextRef.current;
-      const qSpan = questionTextRef.current;
-      if (!aSpan || !qSpan) return;
+      if (!aSpan) return;
       const maxH = el.clientHeight * (window.innerWidth < 700 ? 0.28 : 0.34);
       const maxW = el.clientWidth * (window.innerWidth < 700 ? 0.76 : 0.62);
       let shrink = 1;
       for (let i = 0; i < 8; i++) {
-        el.style.setProperty('--pd-shrink', shrink.toFixed(3));
+        el.style.setProperty('--pd-a-shrink', shrink.toFixed(3));
         const aRect = aSpan.getBoundingClientRect();
-        const qRect = qSpan.getBoundingClientRect();
-        const tallest = Math.max(aRect.height, qRect.height);
-        const widest = Math.max(aRect.width, qRect.width);
-        if ((tallest <= maxH && widest <= maxW) || shrink <= 0.46) break;
+        if ((aRect.height <= maxH && aRect.width <= maxW) || shrink <= 0.46) break;
         shrink = Math.max(0.45, shrink * 0.88);
       }
     };
-    measure();
-    const t = window.setTimeout(measure, 60);
-    window.addEventListener('resize', measure);
+    measureAnswer();
+    const t = window.setTimeout(measureAnswer, 60);
+    window.addEventListener('resize', measureAnswer);
     return () => {
       window.clearTimeout(t);
-      window.removeEventListener('resize', measure);
+      window.removeEventListener('resize', measureAnswer);
     };
-  }, [activeQuestion, answerText, fontMeta.id]);
+  }, [answerText, fontMeta.id]);
+
+  // Fit each Question independently so long questions (like "NEED GOOGLE VOICE?")
+  // never shrink "WE GOT YOU." before or after they appear
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const measureQuestion = () => {
+      const qSpan = questionTextRef.current;
+      if (!qSpan) return;
+      const maxH = el.clientHeight * (window.innerWidth < 700 ? 0.28 : 0.34);
+      const maxW = el.clientWidth * (window.innerWidth < 700 ? 0.76 : 0.62);
+      let shrink = 1;
+      for (let i = 0; i < 8; i++) {
+        el.style.setProperty('--pd-q-shrink', shrink.toFixed(3));
+        const qRect = qSpan.getBoundingClientRect();
+        if ((qRect.height <= maxH && qRect.width <= maxW) || shrink <= 0.46) break;
+        shrink = Math.max(0.45, shrink * 0.88);
+      }
+    };
+    measureQuestion();
+    const t = window.setTimeout(measureQuestion, 60);
+    window.addEventListener('resize', measureQuestion);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('resize', measureQuestion);
+    };
+  }, [activeQuestion, fontMeta.id]);
 
   const handleQuestionAdvance = useCallback(() => {
     setQuestionIndex((prev) => (prev + 1) % questions.length);
