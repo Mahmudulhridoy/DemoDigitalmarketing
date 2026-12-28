@@ -1,0 +1,51 @@
+:root {
+  /* Brand Warm Earthy Palette */
+  --background-primary: #F5EFE6;
+  --background-secondary: #EEE4D5;
+  --background-dark: #26231F;
+  --surface-light: #FFF9F0;
+  --surface-dark: #332D26;
+
+  --text-primary: #29251F;
+  --text-secondary: #574E43;
+  --text-light: #FAF5ED;
+
+  --accent-primary: #A66B42;
+  --accent-secondary: #C89462;
+  --accent-olive: #777B55;
+  --accent-clay: #B8795A;
+
+  --border-light: #E2D5C4;
+  --border-dark: #463B30;
+
+  /* Typography */
+  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Pendulum Hero Font Options (matching reference) */
+  --font-pd-archivo: 'Archivo', system-ui, sans-serif;
+  --font-pd-anton: 'Anton', system-ui, sans-serif;
+  --font-pd-bricolage: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-pd-unbounded: 'Unbounded', system-ui, sans-serif;
+  --font-pd-serif: 'DM Serif Display', Georgia, serif;
+
+  /* Pendulum Hero Active Variables (updated dynamically) */
+  --pd-bg: #A66B42;
+  --pd-bg2: #26231F;
+  --pd-ink: #341D0F;
+  --pd-paper: #FFF9F0;
+  --pd-tile: #261C15;
+  --pd-cord: #120C08;
+  --pd-qink: #341D0F;
+  --pd-font: var(--font-pd-archivo);
+  --pd-track: -0.035em;
+  --pd-shrink: 1;
+
+  /* Radius & Elevation */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-soft: 0 10px 30px -12px rgba(41, 37, 31, 0.12);
+  --shadow-hover: 0 18px 42px -14px rgba(41, 37, 31, 0.18);
+  --container-max: 1360px;
+}
