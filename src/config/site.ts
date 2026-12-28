@@ -5,7 +5,7 @@ export const siteConfig = {
   tagline: 'INSTANT DISPATCH · CLIENT-OWNED CONFIGURATIONS',
   description:
     'Digital marketplace for email infrastructure, social setups, developer stacks, and e-commerce storefronts.',
-  url: 'https://digitalmarketing.studio',
+  url: 'https://demodigitalmarketing.mahmudulhasanridoy3.workers.dev',
   currency: 'USD',
   announcement: 'Instant Direct Dispatch · 24/7 Support via Telegram & WhatsApp',
   developer: {
