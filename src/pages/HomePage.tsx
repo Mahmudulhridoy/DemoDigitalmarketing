@@ -1,29 +1,24 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { blogPosts } from '@/config/blog';
 import { products, type Product } from '@/config/catalog';
-import { categories } from '@/config/categories';
 import { faqItems } from '@/config/faq';
 import { seoDefaults } from '@/config/seo';
 import { siteConfig } from '@/config/site';
-import { useCommandSearch } from '@/hooks/useCommandSearch';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { DynamicIcon } from '@/lib/icons';
 import { getGmailComposeUrl, getTelegramUrl, getWhatsAppUrl } from '@/lib/orderMessage';
 import { usePageSeo } from '@/lib/seo';
 import { BlogCard } from '@/components/blog/BlogCard';
 import { ProductCard } from '@/components/catalog/ProductCard';
-import { ProductMarquee } from '@/components/catalog/ProductMarquee';
 import { QuickViewModal } from '@/components/catalog/QuickViewModal';
 import { PendulumHero } from '@/components/hero/PendulumHero';
 import { ReviewsSection } from '@/components/sections/ReviewsSection';
 import { TwoTapServiceFinder } from '@/components/sections/TwoTapServiceFinder';
 import { GmailIcon, TelegramIcon, WhatsAppIcon } from '@/components/ui/BrandIcons';
 import { FAQAccordion } from '@/components/ui/FAQAccordion';
-import { FilterTabs } from '@/components/ui/FilterTabs';
-import { SearchInput } from '@/components/ui/SearchInput';
 
 export default function HomePage() {
   usePageSeo({
@@ -33,42 +28,21 @@ export default function HomePage() {
   });
 
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
-  const [catalogTab, setCatalogTab] = useState('all');
-  const [catalogQuery, setCatalogQuery] = useState('');
-  const openSearch = useCommandSearch((s) => s.openSearch);
   const reducedMotion = useReducedMotion();
 
   const latestPosts = blogPosts.slice(0, 3);
 
-  const quickTabs = useMemo(
-    () => [
-      { id: 'all', label: 'All', count: products.length },
-      ...categories.map((c) => ({
-        id: c.id,
-        label: c.name.split(' & ')[0],
-        count: products.filter((p) => p.category === c.id).length,
-      })),
-    ],
-    []
-  );
-
-  const filteredPreview = useMemo(() => {
-    const q = catalogQuery.trim().toLowerCase();
-    const matched = products.filter((p) => {
-      if (catalogTab !== 'all' && p.category !== catalogTab) return false;
-      if (!q) return true;
-      return (
-        p.code.toLowerCase().includes(q) ||
-        p.name.toLowerCase().includes(q) ||
-        p.subtitle.toLowerCase().includes(q) ||
-        p.variations.some((v) => v.name.toLowerCase().includes(q))
-      );
-    });
-    const sorted = [...matched].sort(
-      (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
-    );
-    return sorted.slice(0, 12);
-  }, [catalogTab, catalogQuery]);
+  // Focused 8 flagship packages (2 crisp 4-column rows) — zero overlap with Two-Tap Concierge tabs above
+  const flagshipProducts = useMemo(() => {
+    const featured = products.filter((p) => p.featured);
+    const preferredOrder = ['GM', 'GV', 'IG', 'BM', 'LI', 'GH', 'SH', 'RM'];
+    const ordered = preferredOrder
+      .map((code) => featured.find((p) => p.code === code))
+      .filter((p): p is Product => Boolean(p));
+    if (ordered.length >= 8) return ordered.slice(0, 8);
+    const rest = featured.filter((p) => !ordered.some((o) => o.id === p.id));
+    return [...ordered, ...rest].slice(0, 8);
+  }, []);
 
   const tgDirect = getTelegramUrl(`Hello ${siteConfig.fullName}! I would like to place an order.`);
   const waDirect = getWhatsAppUrl(`Hello ${siteConfig.fullName}! I would like to place an order.`);
@@ -88,57 +62,39 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* 1. Single Full-Viewport Signature Pendulum Hero */}
+      {/* 1. Single Full-Viewport Signature Pendulum Hero (flush at top: 0) */}
       <PendulumHero />
 
-      {/* 2. Slow, Calm Infinite Scrolling Marquee Ticker */}
-      <ProductMarquee />
-
-      {/* 3. Signature Interactive Two-Tap Service Concierge */}
+      {/* 2. Interactive Two-Tap Service Concierge (Sole Category Explorer) */}
       <TwoTapServiceFinder />
 
-      {/* 4. Minimal, Spacious Product Explorer */}
+      {/* 3. Focused Popular & Flagship Packages (8 SELECT VARIATION cards — 2 clean rows) */}
       <section className="bg-[#F5EFE6] py-20 lg:py-24">
         <motion.div className="site-container" {...revealProps}>
-          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-bold tracking-[0.14em] text-[#8E5630] uppercase">
-                Catalog
+                Flagship Packages
               </p>
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#29251F] sm:text-4xl">
-                Explore Digital Setups
+                Popular &amp; Most Requested
               </h2>
+              <p className="mt-2 max-w-lg text-sm text-[#574E43]">
+                Compare tiers directly inside each card and order in seconds.
+              </p>
             </div>
-            <div className="flex w-full items-center gap-2.5 md:max-w-sm">
-              <SearchInput
-                id="home-catalog-search"
-                value={catalogQuery}
-                onChange={setCatalogQuery}
-                placeholder="Search Gmail, Voice, Shopify..."
-              />
-              <button
-                type="button"
-                onClick={openSearch}
-                aria-label="Open quick find command search"
-                title="Quick Find (Ctrl+K)"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E2D5C4] bg-[#FFF9F0] text-[#4A4238] transition hover:border-[#A66B42] hover:text-[#29251F]"
-              >
-                <Search className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
+
+            <Link
+              to="/catalog"
+              className="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-full border border-[#D8C9B5] bg-[#FFF9F0] px-5 py-2.5 text-xs font-bold text-[#29251F] transition hover:border-[#26231F]"
+            >
+              <span>All {products.length} products</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </div>
 
-          <div className="mt-7">
-            <FilterTabs
-              tabs={quickTabs}
-              activeId={catalogTab}
-              onChange={setCatalogTab}
-              layoutGroup="home-catalog-tabs"
-            />
-          </div>
-
-          <div className="mt-9 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredPreview.map((product) => (
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {flagshipProducts.map((product) => (
               <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
             ))}
           </div>
@@ -148,14 +104,14 @@ export default function HomePage() {
               to="/catalog"
               className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#26231F] px-7 py-3.5 text-sm font-bold text-[#FAF5ED] transition hover:bg-[#8E5630]"
             >
-              <span>View All {products.length} Products</span>
+              <span>Browse Full Catalog ({products.length} Products)</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </motion.div>
       </section>
 
-      {/* 5. Minimal 4-Step Ordering Flow */}
+      {/* 4. Minimal 4-Step Ordering Flow */}
       <section className="bg-[#26231F] py-20 text-[#FAF5ED] lg:py-24">
         <motion.div className="site-container" {...revealProps}>
           <div className="max-w-xl">
@@ -214,7 +170,7 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      {/* 6. Latest Blog Articles */}
+      {/* 5. Latest Blog Articles */}
       <section className="bg-[#F5EFE6] py-20 lg:py-24">
         <motion.div className="site-container" {...revealProps}>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -242,12 +198,12 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      {/* 7. Customer Reviews */}
+      {/* 6. Customer Reviews */}
       <div className="border-t border-[#E2D5C4] bg-[#EEE4D5]/65">
         <ReviewsSection />
       </div>
 
-      {/* 8. FAQ */}
+      {/* 7. FAQ */}
       <section className="border-t border-[#E2D5C4] bg-[#F5EFE6] py-20 lg:py-24">
         <motion.div className="site-container max-w-3xl" {...revealProps}>
           <div className="text-center">
@@ -262,7 +218,7 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      {/* 9. Clean Direct Contact CTA with live status dot */}
+      {/* 8. Clean Direct Contact CTA with live status dot */}
       <section className="border-t border-[#E2D5C4] bg-[#EEE4D5]/70 py-20">
         <motion.div className="site-container" {...revealProps}>
           <div className="relative overflow-hidden rounded-[2rem] border border-[#3E352D] bg-[#26231F] px-6 py-14 text-center text-[#FAF5ED] sm:px-12">

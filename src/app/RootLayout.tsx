@@ -1,6 +1,5 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { Footer } from '@/components/layout/Footer';
 import { MobileNavigation } from '@/components/layout/MobileNavigation';
 import { Navbar } from '@/components/layout/Navbar';
@@ -26,29 +25,20 @@ function RouteLoader() {
 
 export function RootLayout() {
   const { pathname } = useLocation();
-  const [showAnnouncement, setShowAnnouncement] = useState(true);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname]);
 
   return (
-    <div
-      className={`flex min-h-svh flex-col bg-[#F5EFE6] text-[#29251F] ${
-        showAnnouncement ? 'has-announcement' : ''
-      }`}
-    >
+    <div className="flex min-h-svh flex-col bg-[#F5EFE6] text-[#29251F]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[#26231F] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-[#FAF5ED]"
       >
         Skip to main content
       </a>
-      <AnnouncementBar
-        visible={showAnnouncement}
-        onDismiss={() => setShowAnnouncement(false)}
-      />
-      <Navbar hasAnnouncement={showAnnouncement} />
+      <Navbar hasAnnouncement={false} />
       <main id="main-content" className="flex-1">
         <Suspense fallback={<RouteLoader />}>
           <Outlet />
