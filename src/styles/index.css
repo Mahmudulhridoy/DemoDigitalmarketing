@@ -517,6 +517,33 @@
   }
 }
 
+/* Warm editorial dot-grid texture for signature concierge section */
+.dm-subtle-grid {
+  background-image: radial-gradient(rgba(166, 107, 66, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 40%, transparent 100%);
+}
+
+/* Pure-CSS cursor spotlight card (zero React re-renders on pointer move) */
+.dm-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    220px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(166, 107, 66, 0.14),
+    transparent 70%
+  );
+}
+
+.dm-spotlight-card:hover::before {
+  opacity: 1;
+}
+
 /* Blog article prose styling */
 .blog-prose h2 {
   font-family: var(--font-display);

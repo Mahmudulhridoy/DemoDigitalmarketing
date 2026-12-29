@@ -1,5 +1,6 @@
-import { Check, Copy, ShoppingBag, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Check, Copy, Plus, ShoppingBag, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { getProductBySlug } from '@/config/catalog';
 import { useCart } from '@/hooks/useCart';
 import { useOrderModal } from '@/hooks/useOrderModal';
 import { useToast } from '@/hooks/useToast';
@@ -20,6 +21,25 @@ export function OrderDispatchModal() {
   const preferredChannel = useOrderModal((s) => s.channel);
   const initialVariationId = useOrderModal((s) => s.initialVariationId);
   const closeOrderModal = useOrderModal((s) => s.closeOrderModal);
+  const openOrderModal = useOrderModal((s) => s.openOrderModal);
+
+  const companionProduct = useMemo(() => {
+    if (!product) return undefined;
+    const pairMap: Record<string, string> = {
+      email: 'domain-configuration',
+      social: 'business-manager-setup',
+      developer: 'static-website-setup',
+      ecommerce: 'ecommerce-seo',
+      fintech: 'merchant-compliance-review',
+      verification: 'business-document-preparation',
+      reputation: 'customer-feedback-automation',
+      apple: 'apple-business-configuration',
+      custom: 'google-workspace-setup',
+    };
+    const targetSlug = pairMap[product.category];
+    if (!targetSlug || targetSlug === product.slug) return undefined;
+    return getProductBySlug(targetSlug);
+  }, [product]);
 
   const addItem = useCart((s) => s.addItem);
   const pushToast = useToast((s) => s.pushToast);
@@ -238,6 +258,42 @@ export function OrderDispatchModal() {
               className="min-h-11 w-full rounded-xl border border-[#D8C9B5] bg-white px-3.5 py-2 text-sm text-[#29251F] focus:border-[#A66B42] focus:outline-none"
             />
           </label>
+
+          {/* Smart Companion Suggestion */}
+          {companionProduct && (
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#DFD2C0] bg-[#FAF4EC] px-4 py-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#26231F] text-[#E6C59E]">
+                  <DynamicIcon name={companionProduct.icon} className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold tracking-[0.1em] text-[#8E5630] uppercase">
+                    Often paired with
+                  </p>
+                  <p className="truncate text-xs font-bold text-[#29251F]">
+                    {companionProduct.name} ·{' '}
+                    <span className="text-[#574E43]">
+                      {formatCurrency(companionProduct.basePrice ?? 19.99)}
+                    </span>
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  openOrderModal(
+                    companionProduct,
+                    preferredChannel,
+                    companionProduct.variations[0]?.id
+                  )
+                }
+                className="inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full border border-[#D4C3AE] bg-white px-3 py-1 text-[11px] font-bold text-[#29251F] transition hover:border-[#26231F]"
+              >
+                <Plus className="h-3 w-3" aria-hidden="true" />
+                <span>View</span>
+              </button>
+            </div>
+          )}
 
           {/* Clean Dispatch Buttons (No phone numbers / handles shown beside labels) */}
           <div className="space-y-2.5 pt-1">

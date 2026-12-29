@@ -1,4 +1,5 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { blogPosts } from '@/config/blog';
@@ -7,16 +8,18 @@ import { categories } from '@/config/categories';
 import { faqItems } from '@/config/faq';
 import { seoDefaults } from '@/config/seo';
 import { siteConfig } from '@/config/site';
+import { useCommandSearch } from '@/hooks/useCommandSearch';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { DynamicIcon } from '@/lib/icons';
 import { getGmailComposeUrl, getTelegramUrl, getWhatsAppUrl } from '@/lib/orderMessage';
 import { usePageSeo } from '@/lib/seo';
 import { BlogCard } from '@/components/blog/BlogCard';
-import { CategoryCard } from '@/components/catalog/CategoryCard';
 import { ProductCard } from '@/components/catalog/ProductCard';
 import { ProductMarquee } from '@/components/catalog/ProductMarquee';
 import { QuickViewModal } from '@/components/catalog/QuickViewModal';
 import { PendulumHero } from '@/components/hero/PendulumHero';
 import { ReviewsSection } from '@/components/sections/ReviewsSection';
+import { TwoTapServiceFinder } from '@/components/sections/TwoTapServiceFinder';
 import { GmailIcon, TelegramIcon, WhatsAppIcon } from '@/components/ui/BrandIcons';
 import { FAQAccordion } from '@/components/ui/FAQAccordion';
 import { FilterTabs } from '@/components/ui/FilterTabs';
@@ -32,6 +35,8 @@ export default function HomePage() {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [catalogTab, setCatalogTab] = useState('all');
   const [catalogQuery, setCatalogQuery] = useState('');
+  const openSearch = useCommandSearch((s) => s.openSearch);
+  const reducedMotion = useReducedMotion();
 
   const latestPosts = blogPosts.slice(0, 3);
 
@@ -72,6 +77,15 @@ export default function HomePage() {
     `Hello ${siteConfig.fullName}! I would like to discuss an order.`
   );
 
+  const revealProps = reducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 18 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.12 },
+        transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+      };
+
   return (
     <div>
       {/* 1. Single Full-Viewport Signature Pendulum Hero */}
@@ -80,9 +94,12 @@ export default function HomePage() {
       {/* 2. Slow, Calm Infinite Scrolling Marquee Ticker */}
       <ProductMarquee />
 
-      {/* 3. Minimal, Spacious Product Explorer */}
+      {/* 3. Signature Interactive Two-Tap Service Concierge */}
+      <TwoTapServiceFinder />
+
+      {/* 4. Minimal, Spacious Product Explorer */}
       <section className="bg-[#F5EFE6] py-20 lg:py-24">
-        <div className="site-container">
+        <motion.div className="site-container" {...revealProps}>
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-bold tracking-[0.14em] text-[#8E5630] uppercase">
@@ -92,18 +109,32 @@ export default function HomePage() {
                 Explore Digital Setups
               </h2>
             </div>
-            <div className="w-full md:max-w-xs">
+            <div className="flex w-full items-center gap-2.5 md:max-w-sm">
               <SearchInput
                 id="home-catalog-search"
                 value={catalogQuery}
                 onChange={setCatalogQuery}
                 placeholder="Search Gmail, Voice, Shopify..."
               />
+              <button
+                type="button"
+                onClick={openSearch}
+                aria-label="Open quick find command search"
+                title="Quick Find (Ctrl+K)"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E2D5C4] bg-[#FFF9F0] text-[#4A4238] transition hover:border-[#A66B42] hover:text-[#29251F]"
+              >
+                <Search className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
           </div>
 
           <div className="mt-7">
-            <FilterTabs tabs={quickTabs} activeId={catalogTab} onChange={setCatalogTab} />
+            <FilterTabs
+              tabs={quickTabs}
+              activeId={catalogTab}
+              onChange={setCatalogTab}
+              layoutGroup="home-catalog-tabs"
+            />
           </div>
 
           <div className="mt-9 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -121,40 +152,12 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* 4. Categories Directory */}
-      <section className="border-y border-[#E2D5C4] bg-[#EEE4D5]/70 py-20 lg:py-24">
-        <div className="site-container">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-bold tracking-[0.14em] text-[#8E5630] uppercase">
-                Categories
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#29251F] sm:text-4xl">
-                Browse by Category
-              </h2>
-            </div>
-            <Link
-              to="/categories"
-              className="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-full border border-[#D8C9B5] bg-[#FFF9F0] px-5 py-2.5 text-xs font-bold text-[#29251F] transition hover:border-[#26231F]"
-            >
-              <span>All categories</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((cat) => (
-              <CategoryCard key={cat.id} category={cat} />
-            ))}
-          </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* 5. Minimal 4-Step Ordering Flow */}
       <section className="bg-[#26231F] py-20 text-[#FAF5ED] lg:py-24">
-        <div className="site-container">
+        <motion.div className="site-container" {...revealProps}>
           <div className="max-w-xl">
             <p className="text-xs font-bold tracking-[0.14em] text-[#DFB084] uppercase">
               How It Works
@@ -193,7 +196,7 @@ export default function HomePage() {
             ].map((item) => (
               <div
                 key={item.step}
-                className="rounded-3xl border border-[#463B30] bg-[#332D26] p-6"
+                className="rounded-3xl border border-[#463B30] bg-[#332D26] p-6 transition hover:border-[#C89462]/60"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-display text-2xl font-extrabold text-[#DFB084]">
@@ -208,12 +211,12 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* 6. Latest Blog Articles */}
       <section className="bg-[#F5EFE6] py-20 lg:py-24">
-        <div className="site-container">
+        <motion.div className="site-container" {...revealProps}>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-bold tracking-[0.14em] text-[#8E5630] uppercase">
@@ -236,7 +239,7 @@ export default function HomePage() {
               <BlogCard key={post.slug} post={post} />
             ))}
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* 7. Customer Reviews */}
@@ -246,7 +249,7 @@ export default function HomePage() {
 
       {/* 8. FAQ */}
       <section className="border-t border-[#E2D5C4] bg-[#F5EFE6] py-20 lg:py-24">
-        <div className="site-container max-w-3xl">
+        <motion.div className="site-container max-w-3xl" {...revealProps}>
           <div className="text-center">
             <p className="text-xs font-bold tracking-[0.14em] text-[#8E5630] uppercase">FAQ</p>
             <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#29251F] sm:text-4xl">
@@ -256,56 +259,63 @@ export default function HomePage() {
           <div className="mt-10">
             <FAQAccordion items={faqItems} />
           </div>
-        </div>
+        </motion.div>
       </section>
 
-      {/* 9. Clean Direct Contact CTA (No phone numbers beside button labels) */}
+      {/* 9. Clean Direct Contact CTA with live status dot */}
       <section className="border-t border-[#E2D5C4] bg-[#EEE4D5]/70 py-20">
-        <div className="site-container">
-          <div className="rounded-[2rem] border border-[#3E352D] bg-[#26231F] px-6 py-14 text-center text-[#FAF5ED] sm:px-12">
-            <p className="text-xs font-bold tracking-[0.16em] text-[#DFB084] uppercase">
-              Direct Support
-            </p>
-            <h2 className="mx-auto mt-3 max-w-xl font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Ready to place an order?
-            </h2>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#D6CEC2]">
-              Message our desk directly on WhatsApp, Telegram, or Email for fast fulfillment and
-              custom agency quotes.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href={waDirect}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#166534] px-7 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#14532D]"
-              >
-                <WhatsAppIcon className="h-4.5 w-4.5" />
-                <span>WhatsApp</span>
-              </a>
+        <motion.div className="site-container" {...revealProps}>
+          <div className="relative overflow-hidden rounded-[2rem] border border-[#3E352D] bg-[#26231F] px-6 py-14 text-center text-[#FAF5ED] sm:px-12">
+            <div
+              className="pointer-events-none absolute -bottom-24 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full bg-[#C89462]/15 blur-3xl"
+              aria-hidden="true"
+            />
+            <div className="relative z-10">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#4E4237] bg-[#332D26] px-3.5 py-1 text-[11px] font-bold text-[#E6C59E]">
+                <span className="h-2 w-2 rounded-full bg-[#22C55E]" aria-hidden="true" />
+                <span>Online · Direct Dispatch</span>
+              </div>
+              <h2 className="mx-auto mt-4 max-w-xl font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Ready to place an order?
+              </h2>
+              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#D6CEC2]">
+                Message our desk directly on WhatsApp, Telegram, or Email for fast fulfillment and
+                custom agency quotes.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={waDirect}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#166534] px-7 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#14532D]"
+                >
+                  <WhatsAppIcon className="h-4.5 w-4.5" />
+                  <span>WhatsApp</span>
+                </a>
 
-              <a
-                href={tgDirect}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#0369A1] px-7 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#075985]"
-              >
-                <TelegramIcon className="h-4.5 w-4.5" />
-                <span>Telegram</span>
-              </a>
+                <a
+                  href={tgDirect}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#0369A1] px-7 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#075985]"
+                >
+                  <TelegramIcon className="h-4.5 w-4.5" />
+                  <span>Telegram</span>
+                </a>
 
-              <a
-                href={gmailDirect}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#5B4F43] bg-[#332D26] px-7 py-3.5 text-sm font-bold text-[#FAF5ED] transition hover:border-[#DFB084]"
-              >
-                <GmailIcon className="h-4.5 w-4.5 text-[#F87171]" />
-                <span>Gmail</span>
-              </a>
+                <a
+                  href={gmailDirect}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#5B4F43] bg-[#332D26] px-7 py-3.5 text-sm font-bold text-[#FAF5ED] transition hover:border-[#DFB084]"
+                >
+                  <GmailIcon className="h-4.5 w-4.5 text-[#F87171]" />
+                  <span>Gmail</span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       <QuickViewModal product={quickViewProduct} onClose={() => setQuickViewProduct(null)} />

@@ -6,6 +6,7 @@ import { MobileNavigation } from '@/components/layout/MobileNavigation';
 import { Navbar } from '@/components/layout/Navbar';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { BackToTop } from '@/components/ui/BackToTop';
+import { CommandSearchModal } from '@/components/ui/CommandSearchModal';
 import { FloatingContacts } from '@/components/ui/FloatingContacts';
 import { InquiryModal } from '@/components/ui/InquiryModal';
 import { OrderDispatchModal } from '@/components/ui/OrderDispatchModal';
@@ -56,6 +57,7 @@ export function RootLayout() {
       <Footer />
       <MobileNavigation />
       <CartDrawer />
+      <CommandSearchModal />
       <OrderDispatchModal />
       <InquiryModal />
       <FloatingContacts />
