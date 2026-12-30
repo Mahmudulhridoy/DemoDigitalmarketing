@@ -18,7 +18,7 @@ export default function CategoriesPage() {
     title: category ? category.seoTitle : 'Categories',
     description: category
       ? category.seoDescription
-      : 'Explore all nine configuration and digital service categories.',
+      : `Explore all ${categories.length} configuration and digital service categories.`,
     path: slug ? `/categories/${slug}` : '/categories',
   });
 

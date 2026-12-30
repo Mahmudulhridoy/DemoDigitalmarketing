@@ -41,15 +41,22 @@ const isPreview =
   process.env.VITE_PREVIEW === 'true' ||
   (Boolean(process.env.CF_PAGES_BRANCH) && process.env.CF_PAGES_BRANCH !== 'main');
 
+function matchStringField(block, field) {
+  const re = new RegExp(`${field}:\\s*(?:\\n\\s*)?(?:'((?:\\\\'|[^'])*)'|"((?:\\\\"|[^"])*)")`);
+  const m = block.match(re);
+  if (!m) return undefined;
+  return (m[1] ?? m[2] ?? '').replace(/\\'/g, "'").replace(/\\"/g, '"');
+}
+
 function extractProducts() {
   const raw = fs.readFileSync(catalogFile, 'utf8');
   const blocks = raw.split(/\n  \{\n/).slice(1);
   const items = [];
   for (const b of blocks) {
-    const slug = b.match(/slug:\s*'([^']+)'/)?.[1];
-    const name = b.match(/name:\s*'([^']+)'/)?.[1];
-    const code = b.match(/code:\s*'([^']+)'/)?.[1];
-    const desc = b.match(/subtitle:\s*'([^']+)'/)?.[1];
+    const slug = matchStringField(b, 'slug');
+    const name = matchStringField(b, 'name');
+    const code = matchStringField(b, 'code');
+    const desc = matchStringField(b, 'description') || matchStringField(b, 'subtitle');
     const priceStr = b.match(/basePrice:\s*([\d.]+)/)?.[1];
     if (slug && name) {
       items.push({
@@ -69,9 +76,9 @@ function extractCategories() {
   const blocks = raw.split(/\n  \{\n/).slice(1);
   const items = [];
   for (const b of blocks) {
-    const slug = b.match(/slug:\s*'([^']+)'/)?.[1];
-    const name = b.match(/name:\s*'([^']+)'/)?.[1];
-    const desc = b.match(/seoDescription:\s*'([^']+)'/)?.[1];
+    const slug = matchStringField(b, 'slug');
+    const name = matchStringField(b, 'name');
+    const desc = matchStringField(b, 'seoDescription') || matchStringField(b, 'description');
     if (slug && name) {
       items.push({ slug, name, description: desc || brandDesc });
     }
@@ -84,9 +91,9 @@ function extractServices() {
   const blocks = raw.split(/\n  \{\n/).slice(1);
   const items = [];
   for (const b of blocks) {
-    const slug = b.match(/slug:\s*'([^']+)'/)?.[1];
-    const title = b.match(/title:\s*'([^']+)'/)?.[1];
-    const desc = b.match(/summary:\s*'([^']+)'/)?.[1];
+    const slug = matchStringField(b, 'slug');
+    const title = matchStringField(b, 'title');
+    const desc = matchStringField(b, 'summary');
     if (slug && title) {
       items.push({ slug, title, description: desc || brandDesc });
     }
@@ -100,8 +107,8 @@ function extractFaqs() {
   const blocks = raw.split(/\n  \{\n/).slice(1);
   const items = [];
   for (const b of blocks) {
-    const question = b.match(/question:\s*'([^']+)'/)?.[1];
-    const answer = b.match(/answer:\s*\n?\s*'([^']+)'/)?.[1];
+    const question = matchStringField(b, 'question');
+    const answer = matchStringField(b, 'answer');
     if (question && answer) items.push({ question, answer });
   }
   return items;
@@ -142,7 +149,7 @@ const posts = readBlogPosts();
 const staticRoutes = [
   { path: '/', title: `${brandName} — Digital Marketplace & Setup Services`, description: brandDesc },
   { path: '/catalog', title: `Catalog | ${brandName}`, description: 'Browse all digital setup packages across Fresh, 2FA Hardened, 1Yr+ Legacy, and Agency tiers.' },
-  { path: '/categories', title: `Categories | ${brandName}`, description: 'Explore digital categories across email, voice, social, developer, e-commerce, fintech, and reputation.' },
+  { path: '/categories', title: `Categories | ${brandName}`, description: 'Explore digital categories across email, voice, social, developer, e-commerce, online bank, payment gateways, exchange, and reputation.' },
   { path: '/services', title: `Services | ${brandName}`, description: 'Professional digital configuration, e-commerce builds, and technical setup services.' },
   { path: '/blog', title: `Blog & Guides | ${brandName}`, description: 'Practical checklists for business email, Shopify launches, social branding, and compliance.' },
   { path: '/about', title: `About | ${brandName}`, description: `Learn about ${brandName} and our client-owned setup standards.` },

@@ -50,7 +50,16 @@ export default function CatalogPage() {
       if (tierFilter === 'under-50' && base > 50) return false;
       if (
         tierFilter === '1yr' &&
-        !p.variations.some((v) => v.name.toLowerCase().includes('1yr'))
+        !p.variations.some((v) => {
+          const name = v.name.toLowerCase();
+          return (
+            name.includes('1yr') ||
+            name.includes('1 year') ||
+            name.includes('1+ year') ||
+            name.includes('5 year') ||
+            name.includes('aged')
+          );
+        })
       ) {
         return false;
       }
@@ -60,6 +69,7 @@ export default function CatalogPage() {
         p.code.toLowerCase().includes(q) ||
         p.name.toLowerCase().includes(q) ||
         p.subtitle.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
         p.variations.some((v) => v.name.toLowerCase().includes(q)) ||
         p.highlights.some((h) => h.toLowerCase().includes(q))

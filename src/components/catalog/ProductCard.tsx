@@ -48,10 +48,10 @@ export function ProductCard({ product }: ProductCardProps) {
   const [selectedId, setSelectedId] = useState<string>(variations[0].id);
   const selectedVariation = variations.find((v) => v.id === selectedId) ?? variations[0];
 
-  const shortDescriptor = product.format || product.delivery;
+  const shortDescriptor = product.subtitle || product.format || product.delivery;
 
   return (
-    <article className="flex h-full flex-col rounded-3xl border border-[#DFD2C0] bg-[#FFF9F0] p-5 transition duration-300 hover:border-[#A66B42] hover:shadow-[0_20px_44px_-18px_rgba(41,37,31,0.18)] sm:p-6">
+    <article className="flex flex-col rounded-3xl border border-[#DFD2C0] bg-[#FFF9F0] p-5 transition duration-300 hover:border-[#A66B42] hover:shadow-[0_20px_44px_-18px_rgba(41,37,31,0.18)] sm:p-6">
       {/* Header Row: Icon + Title/Subtitle + Badge */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
@@ -88,9 +88,9 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {/* Inline SELECT VARIATION Selector */}
-      <div className="mt-5 flex-1">
+      <div className="mt-5">
         <p className="mb-2.5 text-[11px] font-bold tracking-[0.09em] text-[#574E43] uppercase">
-          Select Variation
+          {variations.length > 1 ? 'Select Variation' : 'Available Option'}
         </p>
 
         <div
@@ -127,6 +127,11 @@ export function ProductCard({ product }: ProductCardProps) {
             );
           })}
         </div>
+        {selectedVariation.description && variations.length === 1 && (
+          <p className="mt-2.5 text-[11.5px] leading-relaxed text-[#574E43]">
+            {selectedVariation.description}
+          </p>
+        )}
       </div>
 
       {/* 2 Concise Checkmark Highlights */}
