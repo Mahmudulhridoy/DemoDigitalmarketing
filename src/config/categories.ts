@@ -1,5 +1,18 @@
+export type CategoryId =
+  | 'email'
+  | 'social'
+  | 'developer'
+  | 'ecommerce'
+  | 'online-bank'
+  | 'payment-gateways'
+  | 'exchange'
+  | 'verification'
+  | 'reputation'
+  | 'apple'
+  | 'custom';
+
 export type Category = {
-  id: string;
+  id: CategoryId;
   slug: string;
   code: string; // Two-letter uppercase display code
   name: string;
@@ -25,7 +38,8 @@ export const categories: Category[] = [
     heroFeature: 'email',
     accentColor: '#A66B42',
     seoTitle: 'Email & Productivity Setup Services',
-    seoDescription: 'Professional business Gmail, Outlook, Workspace, and email deliverability configuration services.',
+    seoDescription:
+      'Professional business Gmail, Outlook, Workspace, and email deliverability configuration services.',
   },
   {
     id: 'social',
@@ -39,7 +53,8 @@ export const categories: Category[] = [
     heroFeature: 'social',
     accentColor: '#B8795A',
     seoTitle: 'Social Media & Marketing Configuration',
-    seoDescription: 'Business profile setup, social branding, and Business Manager consulting services.',
+    seoDescription:
+      'Business profile setup, social branding, and Business Manager consulting services.',
   },
   {
     id: 'developer',
@@ -53,7 +68,8 @@ export const categories: Category[] = [
     heroFeature: 'developer',
     accentColor: '#4E5847',
     seoTitle: 'Developer Resources & Static Setup',
-    seoDescription: 'GitHub configuration, website starter templates, and static site setup packages.',
+    seoDescription:
+      'GitHub configuration, website starter templates, and static site setup packages.',
   },
   {
     id: 'ecommerce',
@@ -67,7 +83,8 @@ export const categories: Category[] = [
     heroFeature: 'ecommerce',
     accentColor: '#777B55',
     seoTitle: 'E-Commerce & Shopify Setup Services',
-    seoDescription: 'Starter and full branded Shopify store setup, theme customization, and e-commerce SEO.',
+    seoDescription:
+      'Starter and full branded Shopify store setup, theme customization, and e-commerce SEO.',
   },
   {
     id: 'online-bank',
@@ -81,7 +98,8 @@ export const categories: Category[] = [
     heroFeature: 'marketplace',
     accentColor: '#777B55',
     seoTitle: 'Online Bank Setup & Configuration',
-    seoDescription: 'Guided setup and security configuration for Wise, Cash App, PayPal, Paxum, Neteller, Go2Bank, Venmo, Apple Pay, and Shopify Payments.',
+    seoDescription:
+      'Guided setup and security configuration for Wise, Cash App, PayPal, Paxum, Neteller, Go2Bank, Venmo, Apple Pay, and Shopify Payments.',
   },
   {
     id: 'payment-gateways',
@@ -95,7 +113,8 @@ export const categories: Category[] = [
     heroFeature: 'marketplace',
     accentColor: '#A66B42',
     seoTitle: 'Payment Gateways Setup & Integration',
-    seoDescription: 'Professional setup and integration consulting for Payoneer, Square, Zen, and Mercury business payment workflows.',
+    seoDescription:
+      'Professional setup and integration consulting for Payoneer, Square, Zen, and Mercury business payment workflows.',
   },
   {
     id: 'exchange',
@@ -109,7 +128,8 @@ export const categories: Category[] = [
     heroFeature: 'marketplace',
     accentColor: '#B8795A',
     seoTitle: 'Exchange Setup & Security Configuration',
-    seoDescription: 'Setup and security configuration guidance for Crypto.com, MEXC, Skrill, Noones, OKX, Bitget, Bybit, BitPay, Bitflyer, and Kraken.',
+    seoDescription:
+      'Setup and security configuration guidance for Crypto.com, MEXC, Skrill, Noones, OKX, Bitget, Bybit, BitPay, bitFlyer, and Kraken.',
   },
   {
     id: 'verification',
@@ -123,7 +143,8 @@ export const categories: Category[] = [
     heroFeature: 'verification',
     accentColor: '#777B55',
     seoTitle: 'Business Verification & Compliance Guidance',
-    seoDescription: 'KYC preparation, document checklists, and merchant compliance readiness reviews.',
+    seoDescription:
+      'KYC preparation, document checklists, and merchant compliance readiness reviews.',
   },
   {
     id: 'reputation',
@@ -137,7 +158,8 @@ export const categories: Category[] = [
     heroFeature: 'reputation',
     accentColor: '#C89462',
     seoTitle: 'Organic Reputation & Review Funnel Services',
-    seoDescription: 'Confirmed-price starter review funnels and multi-channel reputation kits for genuine customer reviews.',
+    seoDescription:
+      'Confirmed-price starter review funnels and multi-channel reputation kits for genuine customer reviews.',
   },
   {
     id: 'apple',
@@ -151,7 +173,8 @@ export const categories: Category[] = [
     heroFeature: 'apple',
     accentColor: '#655A4E',
     seoTitle: 'Apple & Device Setup Assistance',
-    seoDescription: 'Apple ID setup assistance, recovery guidance, and business device configuration.',
+    seoDescription:
+      'Apple ID setup assistance, recovery guidance, and business device configuration.',
   },
   {
     id: 'custom',
@@ -165,7 +188,8 @@ export const categories: Category[] = [
     heroFeature: 'custom',
     accentColor: '#A66B42',
     seoTitle: 'Custom Digital Solutions & Consulting',
-    seoDescription: 'Bespoke digital setups, bulk service packages, and enterprise configuration assistance.',
+    seoDescription:
+      'Bespoke digital setups, bulk service packages, and enterprise configuration assistance.',
   },
 ];
 
@@ -173,6 +197,6 @@ export function getCategoryBySlug(slug: string): Category | undefined {
   return categories.find((c) => c.slug === slug);
 }
 
-export function getCategoryById(id: string): Category | undefined {
+export function getCategoryById(id: CategoryId): Category | undefined {
   return categories.find((c) => c.id === id);
 }

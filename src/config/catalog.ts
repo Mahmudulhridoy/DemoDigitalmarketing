@@ -1,3 +1,5 @@
+import type { CategoryId } from "./categories";
+
 export type Variation = {
   id: string;
   name: string;
@@ -13,7 +15,7 @@ export type Product = {
   name: string;
   shortName?: string;
   subtitle: string;
-  category: string;
+  category: CategoryId;
   heroFeature: string;
   icon: string;
   image?: string;
@@ -53,8 +55,8 @@ export const products: Product[] = [
     badge: "Popular",
     variations: [
       { id: "fresh-pva", name: "Fresh PVA Account", price: 0.99 },
-      { id: "aged-1yr-pva", name: "Aged 1+ Year+ PVA", price: 2.5 },
-      { id: "aged-5yr-pva", name: "Aged 5 Year+ PVA", price: 3.5 },
+      { id: "aged-1yr-pva", name: "Aged 1+ Year PVA", price: 2.5 },
+      { id: "aged-5yr-pva", name: "Aged 5+ Year PVA", price: 3.5 },
     ],
     highlights: [
       "Instant Telegram & WhatsApp dispatch",
@@ -131,7 +133,7 @@ export const products: Product[] = [
     variations: [
       { id: "standard-us-gv", name: "Standard US Number + Gmail", price: 4.99 },
       { id: "aged-60d-gv", name: "Aged 60+ Days US Number", price: 7.5 },
-      { id: "aged-1yr-gv", name: "Aged 1 Year+ US Number", price: 10.49 },
+      { id: "aged-1yr-gv", name: "Aged 1+ Year US Number", price: 10.49 },
     ],
     highlights: [
       "Call forwarding & business hours",
@@ -160,7 +162,7 @@ export const products: Product[] = [
     variations: [
       { id: "standard-yahoo-pva", name: "Standard Yahoo PVA", price: 0.79 },
       { id: "aged-30d-yahoo", name: "Aged 30+ Days Yahoo", price: 1.2 },
-      { id: "aged-1yr-yahoo", name: "Aged 1 Year+ Yahoo", price: 2.5 },
+      { id: "aged-1yr-yahoo", name: "Aged 1+ Year Yahoo", price: 2.5 },
     ],
     highlights: [
       "Mobile & desktop IMAP/SMTP sync",
@@ -190,7 +192,7 @@ export const products: Product[] = [
     variations: [
       { id: "standard-outlook-pva", name: "Standard Outlook PVA", price: 0.69 },
       { id: "aged-30d-outlook", name: "Aged 30+ Days Outlook", price: 1.1 },
-      { id: "aged-1yr-outlook", name: "Aged 1 Year+ Outlook", price: 1.99 },
+      { id: "aged-1yr-outlook", name: "Aged 1+ Year Outlook", price: 1.99 },
     ],
     highlights: [
       "IMAP/Exchange desktop & mobile sync",
@@ -218,8 +220,8 @@ export const products: Product[] = [
     available: true,
     badge: "Aged",
     variations: [
-      { id: "number-verified", name: "Number verified", price: 9.69 },
-      { id: "old-number-verified", name: "Old Number verified", price: 18.69 },
+      { id: "number-verified", name: "Number Verified", price: 9.69 },
+      { id: "passport-verified", name: "Passport Verified", price: 280.0 },
     ],
     highlights: [
       "IMAP/SMTP connection setup",
@@ -430,7 +432,7 @@ export const products: Product[] = [
     variations: [
       { id: "standard-pv-x", name: "Standard Phone Verified X", price: 3.49 },
       { id: "aged-30d-x", name: "Aged 30+ Days (with Posts)", price: 5.49 },
-      { id: "aged-1yr-x", name: "Aged 1 Year+ High Trust", price: 9.99 },
+      { id: "aged-1yr-x", name: "Aged 1+ Year High Trust", price: 9.99 },
     ],
     highlights: [
       "Positioned bio & link routing",
@@ -461,7 +463,7 @@ export const products: Product[] = [
     variations: [
       { id: "pv-instagram", name: "Phone Verified Instagram", price: 2.99 },
       { id: "aged-30d-ig", name: "Aged 30+ Days Instagram", price: 4.49 },
-      { id: "aged-1yr-ig", name: "Aged 1 Year+ (Posts Ready)", price: 8.99 },
+      { id: "aged-1yr-ig", name: "Aged 1+ Year (Posts Ready)", price: 8.99 },
     ],
     highlights: [
       "Business profile & contact actions",
@@ -549,7 +551,7 @@ export const products: Product[] = [
     available: true,
     variations: [
       { id: "new-reddit", name: "New Reddit", price: 2.69 },
-      { id: "500-karma", name: "500+ karma", price: 9.99 },
+      { id: "500-karma", name: "500+ Karma", price: 9.99 },
       { id: "10k-karma", name: "10k Karma", price: 18.69 },
     ],
     highlights: [
@@ -580,7 +582,7 @@ export const products: Product[] = [
     variations: [
       { id: "session-json", name: "Session + JSON File", price: 1.29 },
       { id: "tdata-30d", name: "TData Aged 30+ Days", price: 3.49 },
-      { id: "tdata-1yr", name: "TData Aged 1 Year+", price: 6.49 },
+      { id: "tdata-1yr", name: "TData Aged 1+ Year", price: 6.49 },
     ],
     highlights: [
       "2FA & admin permission lock",
@@ -734,7 +736,7 @@ export const products: Product[] = [
         name: "Standard Developer GitHub",
         price: 10.99,
       },
-      { id: "aged-1yr-gh", name: "Aged 1 Year+ Commit Profile", price: 29.99 },
+      { id: "aged-1yr-gh", name: "Aged 1+ Year Commit Profile", price: 29.99 },
     ],
     highlights: [
       "Custom profile README",
@@ -756,15 +758,15 @@ export const products: Product[] = [
     category: "developer",
     heroFeature: "marketplace",
     icon: "layout",
-    basePrice: 49,
-    price: 49,
+    basePrice: 59,
+    price: 59,
     contactOnly: false,
     available: true,
     variations: [
       {
         id: "template-only",
         name: "Starter Template Kit",
-        price: 49,
+        price: 59,
         description: "Clean React + TypeScript source code & docs.",
       },
       {
@@ -776,7 +778,7 @@ export const products: Product[] = [
       {
         id: "portfolio-seo",
         name: "Deploy + SEO & Blog",
-        price: 149,
+        price: 159,
         description: "Full portfolio with Markdown blog & sitemap setup.",
       },
     ],
@@ -800,27 +802,27 @@ export const products: Product[] = [
     category: "developer",
     heroFeature: "marketplace",
     icon: "globe",
-    basePrice: 59,
-    price: 59,
+    basePrice: 69,
+    price: 69,
     contactOnly: false,
     available: true,
     variations: [
       {
         id: "landing-kit",
         name: "Single Landing Kit",
-        price: 59,
+        price: 69,
         description: "High-converting agency/service landing template.",
       },
       {
         id: "multi-page-kit",
         name: "Multi-Page Site Kit",
-        price: 129,
+        price: 149,
         description: "Full router, Markdown blog & SEO sitemap scripts.",
       },
       {
         id: "store-kit",
         name: "Marketplace + Cart Kit",
-        price: 179,
+        price: 189,
         description: "Catalog, cart drawer & direct dispatch templates.",
       },
     ],
@@ -844,27 +846,27 @@ export const products: Product[] = [
     category: "developer",
     heroFeature: "marketplace",
     icon: "server",
-    basePrice: 35,
-    price: 35,
+    basePrice: 45,
+    price: 45,
     contactOnly: false,
     available: true,
     variations: [
       {
         id: "single-site",
         name: "Site Deploy + SSL",
-        price: 35,
+        price: 45,
         description: "CI/CD connect, custom domain & SPA fallback.",
       },
       {
         id: "hardened-site",
         name: "CSP + Edge Caching",
-        price: 69,
+        price: 89,
         description: "Full security headers, caching rules & SEO check.",
       },
       {
         id: "multi-env",
         name: "Prod + Staging Setup",
-        price: 109,
+        price: 129,
         description: "Branch previews, custom domains & build pipeline.",
       },
     ],
@@ -1206,8 +1208,8 @@ export const products: Product[] = [
     category: "online-bank",
     heroFeature: "marketplace",
     icon: "wallet",
-    basePrice: 24.99,
-    price: 24.99,
+    basePrice: 240.0,
+    price: 240.0,
     contactOnly: false,
     available: true,
     featured: true,
@@ -1215,22 +1217,22 @@ export const products: Product[] = [
       {
         id: "paypal-new-business",
         name: "New Verified Business",
-        price: 24.99,
+        price: 240.0,
       },
       {
         id: "paypal-new-personal",
         name: "New Verified Personal",
-        price: 24.99,
+        price: 100.0,
       },
       {
         id: "paypal-old-business",
         name: "Old Verified Business",
-        price: 24.99,
+        price: 340.0,
       },
       {
         id: "paypal-old-personal",
         name: "Old Verified Personal",
-        price: 24.99,
+        price: 150.0,
       },
     ],
     highlights: [
@@ -1253,11 +1255,27 @@ export const products: Product[] = [
     category: "payment-gateways",
     heroFeature: "marketplace",
     icon: "wallet",
-    basePrice: 24.99,
-    price: 24.99,
+    basePrice: 160.0,
+    price: 160.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "payoneer-verified", name: "Verified", price: 24.99 }],
+    variations: [
+      {
+        id: "payoneer-global-verified",
+        name: "Any Country Verified Payoneer Account",
+        price: 160.0,
+      },
+      {
+        id: "payoneer-tier1-verified",
+        name: "USA, UK, CAN, AUS, EUR & Other Countries Verified",
+        price: 340.0,
+      },
+      {
+        id: "payoneer-business-history",
+        name: "Verified Business Account with History",
+        price: 520.0,
+      },
+    ],
     highlights: [
       "Document readiness checklist",
       "Payout workflow guidance",
@@ -1279,11 +1297,37 @@ export const products: Product[] = [
     category: "online-bank",
     heroFeature: "marketplace",
     icon: "landmark",
-    basePrice: 24.99,
-    price: 24.99,
+    basePrice: 320.0,
+    price: 320.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "wise-verified", name: "Verified", price: 24.99 }],
+    variations: [
+      {
+        id: "wise-business-no-req",
+        name: "Business Account (No Requirements)",
+        price: 320.0,
+      },
+      {
+        id: "wise-business-history",
+        name: "Business Wise Account with Transaction History",
+        price: 620.0,
+      },
+      {
+        id: "wise-personal-old-history",
+        name: "Old Personal Account with Transaction History",
+        price: 310.0,
+      },
+      {
+        id: "wise-personal-no-req",
+        name: "Personal Account (No Requirements)",
+        price: 120.0,
+      },
+      {
+        id: "wise-personal-us-uk-ca",
+        name: "Personal Account (USA/UK/CA)",
+        price: 260.0,
+      },
+    ],
     highlights: [
       "Multi-currency workflow plan",
       "Team role security hygiene",
@@ -1304,28 +1348,28 @@ export const products: Product[] = [
     category: "online-bank",
     heroFeature: "marketplace",
     icon: "wallet",
-    basePrice: 19.99,
-    price: 19.99,
+    basePrice: 180.0,
+    price: 180.0,
     contactOnly: false,
     available: true,
     variations: [
       {
         id: "starter-ve",
-        name: "Profile & Privacy",
-        price: 19.99,
-        description: "Privacy lock, 2FA & bio formatting.",
+        name: "Personal verified",
+        price: 180,
+        description: "Personal verified with documents.",
       },
       {
-        id: "qr-ve",
-        name: "Profile + QR Card Kit",
-        price: 34.99,
-        description: "Branded checkout QR & social link setup.",
+        id: "Business",
+        name: "USA verified",
+        price: 280,
+        description: "USA verified with documents",
       },
       {
-        id: "store-ve",
-        name: "Checkout Integration",
-        price: 54.99,
-        description: "Connect eligible checkout & receipt workflow.",
+        id: "Europe verified ",
+        name: "Europe verified",
+        price: 320,
+        description: "Europe verified with documents",
       },
     ],
     highlights: [
@@ -1348,11 +1392,23 @@ export const products: Product[] = [
     category: "exchange",
     heroFeature: "marketplace",
     icon: "wallet",
-    basePrice: 19.99,
-    price: 19.99,
+    basePrice: 280.0,
+    price: 280.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "skrill-verified", name: "Verified", price: 19.99 }],
+    variations: [
+      { id: "skrill-verified", name: "Personal Verified", price: 280.0 },
+      {
+        id: "skrill-business-verified",
+        name: "Business Verified",
+        price: 380.0,
+      },
+      {
+        id: "skrill-true",
+        name: "True Skrill Account",
+        price: 420.0,
+      },
+    ],
     highlights: [
       "2FA & security check",
       "Profile configuration guide",
@@ -1387,13 +1443,13 @@ export const products: Product[] = [
       {
         id: "multi-ap",
         name: "Apple + Google Pay",
-        price: 49,
+        price: 49.0,
         description: "Dual mobile express wallet activation.",
       },
       {
         id: "full-ap",
         name: "Express Checkout QA",
-        price: 75,
+        price: 75.0,
         description: "Safari/iOS/Android full device verification.",
       },
     ],
@@ -1418,15 +1474,15 @@ export const products: Product[] = [
     category: "online-bank",
     heroFeature: "marketplace",
     icon: "wallet",
-    basePrice: 19.99,
-    price: 19.99,
+    basePrice: 140.0,
+    price: 140.0,
     contactOnly: false,
     available: true,
     variations: [
-      { id: "cashapp-20k-btc", name: "20K BTC Enabled", price: 19.99 },
-      { id: "cashapp-20k-normal", name: "20K Normal", price: 19.99 },
-      { id: "cashapp-4k-btc", name: "4K BTC Enabled", price: 19.99 },
-      { id: "cashapp-4k-normal", name: "4K Normal", price: 19.99 },
+      { id: "cashapp-20k-btc", name: "20K BTC Enabled", price: 260.0 },
+      { id: "cashapp-20k-normal", name: "20K Normal", price: 210.0 },
+      { id: "cashapp-4k-btc", name: "4K BTC Enabled", price: 180.0 },
+      { id: "cashapp-4k-normal", name: "4K Normal", price: 140.0 },
     ],
     highlights: [
       "Security lock guidance",
@@ -1436,6 +1492,7 @@ export const products: Product[] = [
     delivery: "2–12 hours",
     format: "1-on-1 consultation",
   },
+
   // ============ ONLINE BANK (ADDITIONAL) ============
   {
     id: "paxum-accounts",
@@ -1450,11 +1507,27 @@ export const products: Product[] = [
     category: "online-bank",
     heroFeature: "marketplace",
     icon: "landmark",
-    basePrice: 24.99,
-    price: 24.99,
+    basePrice: 160.0,
+    price: 160.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "paxum-verified", name: "Verified", price: 24.99 }],
+    variations: [
+      {
+        id: "paxum-verified",
+        name: "Any Country Verified Account",
+        price: 160.0,
+      },
+      {
+        id: "paxum-eu-personal",
+        name: "Europe Country Personal Accounts",
+        price: 190.0,
+      },
+      {
+        id: "paxum-us-uk-business",
+        name: "USA/UK Based Business Accounts",
+        price: 320.0,
+      },
+    ],
     highlights: [
       "2FA & security hardening",
       "Global payout workflow guidance",
@@ -1476,11 +1549,11 @@ export const products: Product[] = [
     category: "online-bank",
     heroFeature: "marketplace",
     icon: "wallet",
-    basePrice: 19.99,
-    price: 19.99,
+    basePrice: 170.0,
+    price: 170.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "neteller-verified", name: "Verified", price: 19.99 }],
+    variations: [{ id: "neteller-verified", name: "Verified", price: 170.0 }],
     highlights: [
       "Wallet security baseline",
       "Currency preference setup",
@@ -1502,12 +1575,16 @@ export const products: Product[] = [
     category: "online-bank",
     heroFeature: "marketplace",
     icon: "credit-card",
-    basePrice: 24.99,
-    price: 24.99,
+    basePrice: 15.0,
+    price: 15.0,
     contactOnly: false,
     available: true,
     variations: [
-      { id: "go2bank-verified-card", name: "Verified With Card", price: 24.99 },
+      {
+        id: "go2bank-verified-card",
+        name: "Virtual Card Active with Phone Number Access",
+        price: 15.0,
+      },
     ],
     highlights: [
       "Alert & lock controls setup",
@@ -1532,11 +1609,11 @@ export const products: Product[] = [
     category: "payment-gateways",
     heroFeature: "marketplace",
     icon: "credit-card",
-    basePrice: 29.99,
-    price: 29.99,
+    basePrice: 320.0,
+    price: 320.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "square-verified", name: "Verified", price: 29.99 }],
+    variations: [{ id: "square-verified", name: "Verified", price: 320.0 }],
     highlights: [
       "Branded invoicing & receipts",
       "Hosted checkout link setup",
@@ -1558,11 +1635,11 @@ export const products: Product[] = [
     category: "payment-gateways",
     heroFeature: "marketplace",
     icon: "credit-card",
-    basePrice: 29.99,
-    price: 29.99,
+    basePrice: 300.0,
+    price: 300.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "zen-verified", name: "Verified", price: 29.99 }],
+    variations: [{ id: "zen-verified", name: "Verified", price: 300.0 }],
     highlights: [
       "Multi-currency setup",
       "Gateway test checklist",
@@ -1583,11 +1660,22 @@ export const products: Product[] = [
     category: "payment-gateways",
     heroFeature: "marketplace",
     icon: "landmark",
-    basePrice: 39,
-    price: 39,
+    basePrice: 1500.0,
+    price: 1500.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "mercury-verified", name: "Verified", price: 39 }],
+    variations: [
+      {
+        id: "mercury-new-llc",
+        name: "New LLC Verified Business Account",
+        price: 1500.0,
+      },
+      {
+        id: "mercury-old-llc-history",
+        name: "Old LLC Verified Business Account with Transactions",
+        price: 2400.0,
+      },
+    ],
     highlights: [
       "Startup onboarding checklist",
       "Role & approval hygiene",
@@ -1610,11 +1698,14 @@ export const products: Product[] = [
     category: "exchange",
     heroFeature: "marketplace",
     icon: "refresh-cw",
-    basePrice: 19.99,
-    price: 19.99,
+    basePrice: 200.0,
+    price: 200.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "cryptocom-verified", name: "Verified", price: 19.99 }],
+    variations: [
+      { id: "cryptocom-verified", name: "UK/EU Verified", price: 200.0 },
+      { id: "cryptocom-usa", name: "USA Verified", price: 280.0 },
+    ],
     highlights: [
       "Anti-phishing & 2FA setup",
       "Read-only API guidance",
@@ -1635,11 +1726,14 @@ export const products: Product[] = [
     category: "exchange",
     heroFeature: "marketplace",
     icon: "refresh-cw",
-    basePrice: 19.99,
-    price: 19.99,
+    basePrice: 210.0,
+    price: 210.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "mexc-verified", name: "Verified", price: 19.99 }],
+    variations: [
+      { id: "mexc-verified", name: "New Verified MEXC Account", price: 210.0 },
+      { id: "mexc-old", name: "Old Verified MEXC Account", price: 280.0 },
+    ],
     highlights: [
       "2FA & allowlist guidance",
       "Device security checklist",
@@ -1661,11 +1755,11 @@ export const products: Product[] = [
     category: "exchange",
     heroFeature: "marketplace",
     icon: "refresh-cw",
-    basePrice: 19.99,
-    price: 19.99,
+    basePrice: 180.0,
+    price: 180.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "noones-verified", name: "Verified", price: 19.99 }],
+    variations: [{ id: "noones-verified", name: "Verified", price: 180.0 }],
     highlights: [
       "2FA & privacy hygiene",
       "Safety checklist included",
@@ -1686,11 +1780,11 @@ export const products: Product[] = [
     category: "exchange",
     heroFeature: "marketplace",
     icon: "refresh-cw",
-    basePrice: 19.99,
-    price: 19.99,
+    basePrice: 199.9,
+    price: 199.9,
     contactOnly: false,
     available: true,
-    variations: [{ id: "okx-verified", name: "Verified", price: 19.99 }],
+    variations: [{ id: "okx-verified", name: "Verified", price: 199.9 }],
     highlights: [
       "IP-restricted API guidance",
       "Anti-phishing setup",
@@ -1712,11 +1806,22 @@ export const products: Product[] = [
     category: "exchange",
     heroFeature: "marketplace",
     icon: "refresh-cw",
-    basePrice: 19.99,
-    price: 19.99,
+    basePrice: 140.0,
+    price: 140.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "bitget-verified", name: "Verified", price: 19.99 }],
+    variations: [
+      {
+        id: "bitget-asian-verified",
+        name: "Asian Country Verified",
+        price: 140.0,
+      },
+      {
+        id: "bitget-eu-verified",
+        name: "European Country Verified",
+        price: 180.0,
+      },
+    ],
     highlights: [
       "2FA & fund password setup",
       "Device audit checklist",
@@ -1737,11 +1842,11 @@ export const products: Product[] = [
     category: "exchange",
     heroFeature: "marketplace",
     icon: "refresh-cw",
-    basePrice: 19.99,
-    price: 19.99,
+    basePrice: 180.0,
+    price: 180.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "bybit-verified", name: "Verified", price: 19.99 }],
+    variations: [{ id: "bybit-verified", name: "Verified", price: 180.0 }],
     highlights: [
       "Passkey & 2FA baseline",
       "Address book security",
@@ -1762,11 +1867,22 @@ export const products: Product[] = [
     category: "exchange",
     heroFeature: "marketplace",
     icon: "credit-card",
-    basePrice: 24.99,
-    price: 24.99,
+    basePrice: 140.0,
+    price: 140.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "bitpay-verified", name: "Verified", price: 24.99 }],
+    variations: [
+      {
+        id: "bitpay-asian-verified",
+        name: "Asian Country Verified",
+        price: 140.0,
+      },
+      {
+        id: "bitpay-eu-verified",
+        name: "European Country Verified",
+        price: 180.0,
+      },
+    ],
     highlights: [
       "Merchant plugin guidance",
       "Webhook check checklist",
@@ -1779,20 +1895,27 @@ export const products: Product[] = [
     id: "bitflyer-accounts",
     code: "BF",
     slug: "bitflyer-accounts",
-    name: "Bitflyer Accounts",
+    name: "bitFlyer Accounts",
     shortName: "BF",
     subtitle:
       "Security settings, 2FA protection & record-keeping configuration.",
     description:
-      "Guided setup session helping users organize their own Bitflyer account security preferences, authenticator-based 2FA, login notifications, and transaction CSV export routines.",
+      "Guided setup session helping users organize their own bitFlyer account security preferences, authenticator-based 2FA, login notifications, and transaction CSV export routines.",
     category: "exchange",
     heroFeature: "marketplace",
     icon: "refresh-cw",
-    basePrice: 19.99,
-    price: 19.99,
+    basePrice: 120.0,
+    price: 120.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "bitflyer-verified", name: "Verified", price: 19.99 }],
+    variations: [
+      { id: "bitflyer-verified", name: "New Verified Account", price: 120.0 },
+      {
+        id: "bitflyer-verified-old",
+        name: "Old Verified Account",
+        price: 180.0,
+      },
+    ],
     highlights: [
       "2FA & login alert setup",
       "CSV reporting guidance",
@@ -1814,11 +1937,15 @@ export const products: Product[] = [
     category: "exchange",
     heroFeature: "marketplace",
     icon: "shield-check",
-    basePrice: 24.99,
-    price: 24.99,
+    basePrice: 180.0,
+    price: 180.0,
     contactOnly: false,
     available: true,
-    variations: [{ id: "kraken-verified", name: "Verified", price: 24.99 }],
+    variations: [
+      { id: "kraken-asian-verified", name: "Asian Verified", price: 180.0 },
+      { id: "kraken-eu-verified", name: "Europe Verified", price: 220.0 },
+      { id: "kraken-us-verified", name: "USA Verified", price: 320.0 },
+    ],
     highlights: [
       "Global Settings Lock guidance",
       "Hardware 2FA setup",
@@ -2213,7 +2340,7 @@ export const products: Product[] = [
         id: "session-ar",
         name: "Recovery Walkthrough",
         price: 19.99,
-        description: "Official Apple iforgot workflow & checklist.",
+        description: "Official Apple iForgot workflow & checklist.",
       },
       {
         id: "post-ar",
@@ -2383,7 +2510,7 @@ export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
 
-export function getProductsByCategory(categoryId: string): Product[] {
+export function getProductsByCategory(categoryId: CategoryId): Product[] {
   return products.filter((p) => p.category === categoryId);
 }
 
@@ -2392,16 +2519,24 @@ export function getFeaturedProducts(): Product[] {
 }
 
 export function getRelatedProducts(product: Product, limit = 4): Product[] {
-  const sameCat = products.filter(
-    (p) => p.category === product.category && p.id !== product.id,
-  );
+  const seen = new Set<string>([product.id]);
+  const sameCat = products.filter((p) => {
+    if (p.category !== product.category || seen.has(p.id)) return false;
+    seen.add(p.id);
+    return true;
+  });
+
   if (sameCat.length >= limit) return sameCat.slice(0, limit);
-  const others = products.filter(
-    (p) => p.category !== product.category && p.id !== product.id && p.featured,
-  );
+
+  const others = products.filter((p) => {
+    if (!p.featured || seen.has(p.id)) return false;
+    seen.add(p.id);
+    return true;
+  });
+
   return [...sameCat, ...others].slice(0, limit);
 }
 
-export function getProductCountByCategory(categoryId: string): number {
+export function getProductCountByCategory(categoryId: CategoryId): number {
   return products.filter((p) => p.category === categoryId).length;
 }
